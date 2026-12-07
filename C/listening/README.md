@@ -2,6 +2,8 @@
 
 Eight short beginner lessons. Each video is 1280×720, with English audio (slow pace) and burned-in subtitles. An `.srt` file sits beside each video.
 
+Browser player: [index.html](index.html).
+
 Voice: Microsoft `en-US-AriaNeural`, rate −10%.
 
 ## C Lesson 1: for loop

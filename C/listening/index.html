@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C 程式英文聽力</title>
+<style>
+  :root {
+    --bg: #f3efe6;
+    --card: #fffdf8;
+    --ink: #1c1915;
+    --muted: #5f584f;
+    --line: #e3d9c8;
+    --accent: #0c5c56;
+    --accent-dark: #08443f;
+    --soft: #e7f3f1;
+    --active: #ffe8a3;
+    --mark: #c98408;
+    --shadow: 0 10px 30px rgba(60, 42, 20, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(1200px 400px at 10% -10%, #efe4cf 0%, transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .wrap {
+    width: min(1080px, calc(100% - 24px));
+    margin: 0 auto;
+    padding: 20px 0 48px;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    letter-spacing: 0.01em;
+  }
+
+  .kicker {
+    margin: 0 0 4px;
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .lede {
+    margin: 8px 0 0;
+    max-width: 42rem;
+    color: var(--muted);
+  }
+
+  .layout {
+    display: grid;
+    gap: 16px;
+    margin-top: 18px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .player-card { padding: 14px; }
+
+  .now-title {
+    margin: 2px 4px 10px;
+    font-size: 1.15rem;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #111;
+    border-radius: 12px;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  button, select {
+    font: inherit;
+    color: inherit;
+  }
+
+  .toolbar button,
+  .check,
+  .field {
+    min-height: 44px;
+  }
+
+  .toolbar button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    border-radius: 999px;
+    padding: 0 16px;
+    cursor: pointer;
+  }
+
+  .toolbar button:hover { background: var(--accent-dark); }
+
+  .toolbar button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .check, .field {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+  }
+
+  .field select {
+    border: 0;
+    background: transparent;
+    min-height: 42px;
+    padding-right: 4px;
+  }
+
+  .check input { width: 1.1rem; height: 1.1rem; }
+
+  .lessons, .transcript-card { padding: 14px; }
+
+  .lessons h2, .transcript-card h2 {
+    margin: 2px 4px 10px;
+    font-size: 1rem;
+  }
+
+  .lesson-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lesson {
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 44px;
+  }
+
+  .lesson:hover { border-color: var(--accent); }
+
+  .lesson[aria-current="true"] {
+    background: var(--soft);
+    border-color: var(--accent);
+  }
+
+  .lesson-kicker {
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .lesson-name { font-size: 1rem; }
+
+  .hint {
+    margin: 0 4px 8px;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .transcript {
+    position: relative;
+    max-height: min(52vh, 520px);
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 4px;
+  }
+
+  .cue {
+    width: 100%;
+    text-align: left;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    padding: 8px 10px 8px 12px;
+    cursor: pointer;
+  }
+
+  .cue:hover { background: #f6f1e6; }
+
+  .cue.active {
+    background: var(--active);
+    box-shadow: inset 4px 0 0 var(--mark);
+    font-weight: 650;
+  }
+
+  button:focus-visible, select:focus-visible, .cue:focus-visible {
+    outline: 3px solid #e0a106;
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 720px) {
+    .lesson-list { grid-template-columns: 1fr 1fr; }
+    .player-card, .lessons, .transcript-card { padding: 18px; }
+  }
+
+  @media (min-width: 960px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) 300px;
+      grid-template-areas:
+        "player lessons"
+        "script lessons";
+      align-items: start;
+    }
+    .player-card { grid-area: player; }
+    .lessons {
+      grid-area: lessons;
+      position: sticky;
+      top: 12px;
+    }
+    .transcript-card { grid-area: script; }
+    .lesson-list { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="kicker">C Programming · English Listening</p>
+      <h1>C 程式英文聽力</h1>
+      <p class="lede">八課慢速英文。影片裡已有字幕；播放器的 CC 可再開關英文字幕。下方逐字稿會跟著目前這一句變色。</p>
+    </header>
+
+    <div class="layout">
+      <section class="card player-card" aria-label="播放器">
+        <h2 class="now-title" id="now-title">第 1 課：for loop</h2>
+        <video id="player" controls playsinline preload="metadata">
+          <source id="player-source" src="lesson01-for-loop.mp4" type="video/mp4">
+          <track id="player-track" kind="subtitles" srclang="en" label="English" src="lesson01-for-loop.vtt" default>
+        </video>
+        <div class="toolbar">
+          <button type="button" id="prev">上一課</button>
+          <button type="button" id="next">下一課</button>
+          <label class="check">
+            <input type="checkbox" id="auto-next">
+            <span>自動播放下一課</span>
+          </label>
+          <label class="field" for="speed">播放速度
+            <select id="speed">
+              <option value="0.75">0.75x</option>
+              <option value="1" selected>1x</option>
+              <option value="1.25">1.25x</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <aside class="card lessons">
+        <h2>課程</h2>
+        <ul class="lesson-list" id="lesson-list"></ul>
+      </aside>
+
+      <section class="card transcript-card" aria-labelledby="transcript-heading">
+        <h2 id="transcript-heading">逐字稿</h2>
+        <p class="hint">點一句即可從那裡開始播放。</p>
+        <div class="transcript" id="transcript"></div>
+      </section>
+    </div>
+  </div>
+
+<script>
+(function () {
+  var LESSONS = [
+    { file: "lesson01-for-loop", title: "for loop" },
+    { file: "lesson02-while-loop", title: "while loop" },
+    { file: "lesson03-do-while", title: "do-while" },
+    { file: "lesson04-if-else", title: "if-else" },
+    { file: "lesson05-switch-break", title: "switch-break" },
+    { file: "lesson06-int-char", title: "int and char" },
+    { file: "lesson07-printf-percent-d", title: "printf and %d" },
+    { file: "lesson08-scanf-ampersand", title: "scanf and &" }
+  ];
+
+  var player = document.getElementById("player");
+  var sourceEl = document.getElementById("player-source");
+  var nowTitle = document.getElementById("now-title");
+  var lessonList = document.getElementById("lesson-list");
+  var transcript = document.getElementById("transcript");
+  var prevBtn = document.getElementById("prev");
+  var nextBtn = document.getElementById("next");
+  var autoNext = document.getElementById("auto-next");
+  var speed = document.getElementById("speed");
+
+  var current = 0;
+  var cues = [];
+  var activeIndex = -1;
+  var requestId = 0;
+  var captionDefaultPending = true;
+  var rafId = 0;
+
+  function parseTimestamp(token) {
+    var parts = token.trim().split(":");
+    var seconds = parseFloat(parts.pop());
+    var minutes = parseInt(parts.pop() || "0", 10);
+    var hours = parseInt(parts.pop() || "0", 10);
+    return hours * 3600 + minutes * 60 + seconds;
+  }
+
+  function parseVtt(text) {
+    var normalized = text.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+    var blocks = normalized.split(/\n{2,}/);
+    var parsed = [];
+    for (var i = 0; i < blocks.length; i++) {
+      var lines = blocks[i].split("\n").filter(function (line) { return line.trim() !== ""; });
+      var timingIndex = -1;
+      for (var j = 0; j < lines.length; j++) {
+        if (lines[j].indexOf("-->") !== -1) {
+          timingIndex = j;
+          break;
+        }
+      }
+      if (timingIndex === -1) continue;
+      var halves = lines[timingIndex].split("-->");
+      var startToken = halves[0].trim().split(/\s+/)[0];
+      var endToken = halves[1].trim().split(/\s+/)[0];
+      var cueText = lines.slice(timingIndex + 1).join("\n").trim();
+      if (!cueText) continue;
+      parsed.push({
+        start: parseTimestamp(startToken),
+        end: parseTimestamp(endToken),
+        text: cueText
+      });
+    }
+    return parsed;
+  }
+
+  function showCaptions() {
+    var tracks = player.textTracks;
+    for (var i = 0; i < tracks.length; i++) {
+      if (tracks[i].kind === "subtitles") tracks[i].mode = "showing";
+    }
+  }
+
+  function applyMediaState() {
+    player.playbackRate = Number(speed.value);
+    if (!captionDefaultPending) return;
+    showCaptions();
+    captionDefaultPending = false;
+  }
+
+  function renderLessonButtons() {
+    lessonList.textContent = "";
+    LESSONS.forEach(function (lesson, index) {
+      var item = document.createElement("li");
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "lesson";
+      if (index === current) button.setAttribute("aria-current", "true");
+      var kicker = document.createElement("span");
+      kicker.className = "lesson-kicker";
+      kicker.textContent = "第 " + (index + 1) + " 課";
+      var name = document.createElement("span");
+      name.className = "lesson-name";
+      name.textContent = lesson.title;
+      button.appendChild(kicker);
+      button.appendChild(name);
+      button.addEventListener("click", function () {
+        loadLesson(index, true);
+      });
+      item.appendChild(button);
+      lessonList.appendChild(item);
+    });
+  }
+
+  function updateChrome() {
+    var lesson = LESSONS[current];
+    nowTitle.textContent = "第 " + (current + 1) + " 課：" + lesson.title;
+    document.title = "第 " + (current + 1) + " 課 " + lesson.title + " · C 程式英文聽力";
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === LESSONS.length - 1;
+    var buttons = lessonList.querySelectorAll(".lesson");
+    for (var i = 0; i < buttons.length; i++) {
+      if (i === current) buttons[i].setAttribute("aria-current", "true");
+      else buttons[i].removeAttribute("aria-current");
+    }
+  }
+
+  function attachMedia(lesson) {
+    var oldTrack = player.querySelector("track");
+    if (oldTrack) oldTrack.remove();
+    var track = document.createElement("track");
+    track.id = "player-track";
+    track.kind = "subtitles";
+    track.srclang = "en";
+    track.label = "English";
+    track.src = lesson.file + ".vtt";
+    track.default = true;
+    player.appendChild(track);
+    sourceEl.src = lesson.file + ".mp4";
+    captionDefaultPending = true;
+    player.src = lesson.file + ".mp4";
+  }
+
+  function updateHighlight() {
+    var buttons = transcript.querySelectorAll(".cue");
+    if (!buttons.length || !cues.length) return;
+    var time = player.currentTime || 0;
+    var next = -1;
+    for (var i = 0; i < cues.length; i++) {
+      if (time >= cues[i].start && time < cues[i].end) {
+        next = i;
+        break;
+      }
+    }
+    if (next === activeIndex) return;
+    if (activeIndex >= 0 && buttons[activeIndex]) {
+      buttons[activeIndex].classList.remove("active");
+      buttons[activeIndex].removeAttribute("aria-current");
+    }
+    activeIndex = next;
+    if (next < 0 || !buttons[next]) return;
+    buttons[next].classList.add("active");
+    buttons[next].setAttribute("aria-current", "true");
+    var el = buttons[next];
+    var top = el.offsetTop;
+    var bottom = top + el.offsetHeight;
+    var viewTop = transcript.scrollTop;
+    var viewBottom = viewTop + transcript.clientHeight;
+    if (top < viewTop + 4 || bottom > viewBottom - 4) {
+      transcript.scrollTop = Math.max(0, top - (transcript.clientHeight - el.offsetHeight) / 2);
+    }
+  }
+
+  function watchPlayback() {
+    cancelAnimationFrame(rafId);
+    if (player.paused || player.ended) return;
+    var step = function () {
+      updateHighlight();
+      if (!player.paused && !player.ended) rafId = requestAnimationFrame(step);
+    };
+    rafId = requestAnimationFrame(step);
+  }
+
+  function renderTranscript(lesson) {
+    var id = ++requestId;
+    cues = [];
+    activeIndex = -1;
+    transcript.textContent = "讀取逐字稿…";
+    fetch(lesson.file + ".vtt")
+      .then(function (response) {
+        if (!response.ok) throw new Error("vtt");
+        return response.text();
+      })
+      .then(function (text) {
+        if (id !== requestId) return;
+        cues = parseVtt(text);
+        transcript.textContent = "";
+        if (!cues.length) {
+          transcript.textContent = "無法載入逐字稿。";
+          return;
+        }
+        cues.forEach(function (cue) {
+          var button = document.createElement("button");
+          button.type = "button";
+          button.className = "cue";
+          button.textContent = cue.text;
+          button.addEventListener("click", function () {
+            player.currentTime = cue.start;
+            updateHighlight();
+            var playPromise = player.play();
+            if (playPromise && playPromise.catch) playPromise.catch(function () {});
+          });
+          transcript.appendChild(button);
+        });
+        updateHighlight();
+      })
+      .catch(function () {
+        if (id !== requestId) return;
+        cues = [];
+        transcript.textContent = "無法載入逐字稿。";
+      });
+  }
+
+  var playToken = 0;
+
+  function loadLesson(index, autoplay) {
+    if (index < 0 || index >= LESSONS.length) return;
+    current = index;
+    updateChrome();
+    var token = ++playToken;
+    if (autoplay) {
+      var onReady = function () {
+        player.removeEventListener("canplay", onReady);
+        if (token !== playToken) return;
+        player.playbackRate = Number(speed.value);
+        var playPromise = player.play();
+        if (playPromise && playPromise.catch) playPromise.catch(function () {});
+      };
+      player.addEventListener("canplay", onReady);
+    }
+    attachMedia(LESSONS[index]);
+    renderTranscript(LESSONS[index]);
+  }
+
+  prevBtn.addEventListener("click", function () {
+    loadLesson(current - 1, true);
+  });
+
+  nextBtn.addEventListener("click", function () {
+    loadLesson(current + 1, true);
+  });
+
+  speed.addEventListener("change", function () {
+    player.playbackRate = Number(speed.value);
+  });
+
+  player.addEventListener("loadedmetadata", applyMediaState);
+  player.addEventListener("timeupdate", updateHighlight);
+  player.addEventListener("seeked", updateHighlight);
+  player.addEventListener("seeking", updateHighlight);
+  player.addEventListener("play", watchPlayback);
+  player.addEventListener("pause", function () { cancelAnimationFrame(rafId); });
+  player.addEventListener("ended", function () {
+    cancelAnimationFrame(rafId);
+    updateHighlight();
+    if (!autoNext.checked) return;
+    if (current >= LESSONS.length - 1) return;
+    loadLesson(current + 1, true);
+  });
+
+  player.textTracks.addEventListener("addtrack", function (event) {
+    if (event.track && event.track.kind === "subtitles") event.track.mode = "showing";
+  });
+
+  renderLessonButtons();
+  updateChrome();
+  renderTranscript(LESSONS[0]);
+  if (player.readyState >= 1) applyMediaState();
+})();
+</script>
+</body>
+</html>

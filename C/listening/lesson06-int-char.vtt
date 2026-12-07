@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.458
+C lesson six.
+
+2
+00:00:02.458 --> 00:00:04.402
+Int and char.
+
+3
+00:00:04.402 --> 00:00:07.013
+An int holds a whole number.
+
+4
+00:00:07.013 --> 00:00:09.597
+int x equals five.
+
+5
+00:00:09.597 --> 00:00:12.194
+A char holds one letter.
+
+6
+00:00:12.194 --> 00:00:16.013
+char c equals single quote A single quote.
+
+7
+00:00:16.013 --> 00:00:19.666
+Inside, a char is just a small number.
+
+8
+00:00:19.666 --> 00:00:22.527
+The letter A is sixty five.
+
+9
+00:00:22.527 --> 00:00:25.777
+Question: what is a char inside?
+
+10
+00:00:25.777 --> 00:00:28.375
+Answer: a small number.
+
+11
+00:00:28.375 --> 00:00:30.236
+Good job!

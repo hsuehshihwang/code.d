@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.347
+C lesson four.
+
+2
+00:00:02.347 --> 00:00:04.486
+Short and slow.
+
+3
+00:00:04.486 --> 00:00:07.097
+If and else make a choice.
+
+4
+00:00:07.097 --> 00:00:10.630
+If x greater than five, run code A.
+
+5
+00:00:10.630 --> 00:00:12.347
+Else, run code B.
+
+6
+00:00:12.347 --> 00:00:14.833
+Only one of them runs.
+
+7
+00:00:14.833 --> 00:00:16.861
+Never both.
+
+8
+00:00:16.861 --> 00:00:21.027
+Question: if x equals three, which one runs?
+
+9
+00:00:21.027 --> 00:00:23.583
+Answer: the else part.
+
+10
+00:00:23.583 --> 00:00:25.444
+Good job!

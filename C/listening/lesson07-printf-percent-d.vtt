@@ -1,0 +1,37 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.375
+C lesson seven.
+
+2
+00:00:02.375 --> 00:00:04.576
+Printf and percent d.
+
+3
+00:00:04.576 --> 00:00:06.569
+Printf prints text.
+
+4
+00:00:06.569 --> 00:00:09.555
+Percent d is a place for an int.
+
+5
+00:00:09.555 --> 00:00:15.263
+printf, quote, x is percent d, quote, comma, x.
+
+6
+00:00:15.263 --> 00:00:19.055
+If x is five, it prints: x is five.
+
+7
+00:00:19.055 --> 00:00:22.305
+Question: what does percent d mean?
+
+8
+00:00:22.305 --> 00:00:25.041
+Answer: print an int here.
+
+9
+00:00:25.041 --> 00:00:26.902
+Good job!

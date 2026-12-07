@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.277
+C lesson two.
+
+2
+00:00:02.277 --> 00:00:04.416
+Short and slow.
+
+3
+00:00:04.416 --> 00:00:07.152
+A while loop repeats code.
+
+4
+00:00:07.152 --> 00:00:09.375
+It has one part.
+
+5
+00:00:09.375 --> 00:00:11.263
+The condition.
+
+6
+00:00:11.263 --> 00:00:13.625
+while i less than three.
+
+7
+00:00:13.625 --> 00:00:17.236
+If the condition is true, the code runs.
+
+8
+00:00:17.236 --> 00:00:20.500
+If it is false, the loop stops.
+
+9
+00:00:20.500 --> 00:00:23.736
+Remember to change i inside the loop.
+
+10
+00:00:23.736 --> 00:00:26.111
+Like i plus plus.
+
+11
+00:00:26.111 --> 00:00:29.458
+Question: what if i never changes?
+
+12
+00:00:29.458 --> 00:00:32.569
+Answer: the loop never stops.
+
+13
+00:00:32.569 --> 00:00:34.430
+Good job!
