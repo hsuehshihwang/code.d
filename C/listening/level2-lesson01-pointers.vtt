@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:03.125
+C level two, lesson one.
+
+2
+00:00:03.125 --> 00:00:04.930
+Pointers.
+
+3
+00:00:04.930 --> 00:00:07.611
+A pointer holds an address.
+
+4
+00:00:07.611 --> 00:00:10.194
+int x equals five.
+
+5
+00:00:10.194 --> 00:00:13.250
+int star p equals and x.
+
+6
+00:00:13.250 --> 00:00:15.081
+Now p points to x.
+
+7
+00:00:15.081 --> 00:00:17.930
+Star p means the value at p.
+
+8
+00:00:17.930 --> 00:00:20.722
+So star p is five.
+
+9
+00:00:20.722 --> 00:00:24.972
+If star p equals nine, x is nine too.
+
+10
+00:00:24.972 --> 00:00:28.222
+Question: what does star p give you?
+
+11
+00:00:28.222 --> 00:00:31.402
+Answer: the value at the address.
+
+12
+00:00:31.402 --> 00:00:33.263
+Good job!

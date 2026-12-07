@@ -1,0 +1,44 @@
+1
+00:00:00,100 --> 00:00:02,291
+C lesson nine.
+
+2
+00:00:02,291 --> 00:00:04,055
+Arrays.
+
+3
+00:00:04,055 --> 00:00:06,986
+An array holds many values.
+
+4
+00:00:06,986 --> 00:00:11,263
+int a, open bracket, three, close bracket.
+
+5
+00:00:11,263 --> 00:00:13,750
+It has three boxes.
+
+6
+00:00:13,750 --> 00:00:16,486
+The first box is a zero.
+
+7
+00:00:16,486 --> 00:00:19,125
+The last box is a two.
+
+8
+00:00:19,125 --> 00:00:21,055
+Not a three.
+
+9
+00:00:21,055 --> 00:00:24,388
+Question: what is the first index?
+
+10
+00:00:24,388 --> 00:00:26,777
+Answer: zero.
+
+11
+00:00:26,777 --> 00:00:28,638
+Good job!
+

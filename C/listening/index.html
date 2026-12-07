@@ -150,6 +150,15 @@
     font-size: 1rem;
   }
 
+  .level-heading {
+    margin: 14px 4px 8px;
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .level-group:first-child .level-heading { margin-top: 0; }
+
   .lesson-list {
     display: grid;
     grid-template-columns: 1fr;
@@ -245,6 +254,8 @@
       grid-area: lessons;
       position: sticky;
       top: 12px;
+      max-height: calc(100vh - 24px);
+      overflow: auto;
     }
     .transcript-card { grid-area: script; }
     .lesson-list { grid-template-columns: 1fr; }
@@ -256,7 +267,7 @@
     <header>
       <p class="kicker">C Programming · English Listening</p>
       <h1>C 程式英文聽力</h1>
-      <p class="lede">八課慢速英文。影片裡已有字幕；播放器的 CC 可再開關英文字幕。下方逐字稿會跟著目前這一句變色。</p>
+      <p class="lede">十一課慢速英文，分成 Level 1 基礎與 Level 2 進階。影片裡已有字幕；播放器的 CC 可再開關英文字幕。下方逐字稿會跟著目前這一句變色。</p>
     </header>
 
     <div class="layout">
@@ -285,7 +296,7 @@
 
       <aside class="card lessons">
         <h2>課程</h2>
-        <ul class="lesson-list" id="lesson-list"></ul>
+        <div id="lesson-list"></div>
       </aside>
 
       <section class="card transcript-card" aria-labelledby="transcript-heading">
@@ -298,16 +309,42 @@
 
 <script>
 (function () {
-  var LESSONS = [
-    { file: "lesson01-for-loop", title: "for loop" },
-    { file: "lesson02-while-loop", title: "while loop" },
-    { file: "lesson03-do-while", title: "do-while" },
-    { file: "lesson04-if-else", title: "if-else" },
-    { file: "lesson05-switch-break", title: "switch-break" },
-    { file: "lesson06-int-char", title: "int and char" },
-    { file: "lesson07-printf-percent-d", title: "printf and %d" },
-    { file: "lesson08-scanf-ampersand", title: "scanf and &" }
+  var LEVELS = [
+    {
+      label: "Level 1 基礎",
+      lessons: [
+        { file: "lesson01-for-loop", title: "for loop", kicker: "第 1 課" },
+        { file: "lesson02-while-loop", title: "while loop", kicker: "第 2 課" },
+        { file: "lesson03-do-while", title: "do-while", kicker: "第 3 課" },
+        { file: "lesson04-if-else", title: "if-else", kicker: "第 4 課" },
+        { file: "lesson05-switch-break", title: "switch-break", kicker: "第 5 課" },
+        { file: "lesson06-int-char", title: "int and char", kicker: "第 6 課" },
+        { file: "lesson07-printf-percent-d", title: "printf and %d", kicker: "第 7 課" },
+        { file: "lesson08-scanf-ampersand", title: "scanf and &", kicker: "第 8 課" },
+        { file: "lesson09-arrays", title: "arrays", kicker: "第 9 課" },
+        { file: "lesson10-strings", title: "strings", kicker: "第 10 課" }
+      ]
+    },
+    {
+      label: "Level 2 進階",
+      lessons: [
+        {
+          file: "level2-lesson01-pointers",
+          title: "pointers",
+          kicker: "Level 2, Lesson 1",
+          heading: "Level 2, Lesson 1: pointers"
+        }
+      ]
+    }
   ];
+
+  var LESSONS = [];
+  LEVELS.forEach(function (level) {
+    level.lessons.forEach(function (lesson) {
+      lesson.level = level.label;
+      LESSONS.push(lesson);
+    });
+  });
 
   var player = document.getElementById("player");
   var sourceEl = document.getElementById("player-source");
@@ -376,40 +413,70 @@
     captionDefaultPending = false;
   }
 
+  function lessonHeading(lesson) {
+    if (lesson.heading) return lesson.heading;
+    return lesson.kicker + "：" + lesson.title;
+  }
+
   function renderLessonButtons() {
     lessonList.textContent = "";
-    LESSONS.forEach(function (lesson, index) {
-      var item = document.createElement("li");
-      var button = document.createElement("button");
-      button.type = "button";
-      button.className = "lesson";
-      if (index === current) button.setAttribute("aria-current", "true");
-      var kicker = document.createElement("span");
-      kicker.className = "lesson-kicker";
-      kicker.textContent = "第 " + (index + 1) + " 課";
-      var name = document.createElement("span");
-      name.className = "lesson-name";
-      name.textContent = lesson.title;
-      button.appendChild(kicker);
-      button.appendChild(name);
-      button.addEventListener("click", function () {
-        loadLesson(index, true);
+    var index = 0;
+    LEVELS.forEach(function (level) {
+      var group = document.createElement("section");
+      group.className = "level-group";
+      var heading = document.createElement("h3");
+      heading.className = "level-heading";
+      heading.textContent = level.label;
+      var list = document.createElement("ul");
+      list.className = "lesson-list";
+      level.lessons.forEach(function (lesson) {
+        var lessonIndex = index;
+        var item = document.createElement("li");
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "lesson";
+        button.setAttribute("aria-label", lessonHeading(lesson));
+        if (lessonIndex === current) button.setAttribute("aria-current", "true");
+        var kicker = document.createElement("span");
+        kicker.className = "lesson-kicker";
+        kicker.textContent = lesson.kicker;
+        var name = document.createElement("span");
+        name.className = "lesson-name";
+        name.textContent = lesson.title;
+        button.appendChild(kicker);
+        button.appendChild(name);
+        button.addEventListener("click", function () {
+          loadLesson(lessonIndex, true);
+        });
+        item.appendChild(button);
+        list.appendChild(item);
+        index += 1;
       });
-      item.appendChild(button);
-      lessonList.appendChild(item);
+      group.appendChild(heading);
+      group.appendChild(list);
+      lessonList.appendChild(group);
     });
   }
 
   function updateChrome() {
     var lesson = LESSONS[current];
-    nowTitle.textContent = "第 " + (current + 1) + " 課：" + lesson.title;
-    document.title = "第 " + (current + 1) + " 課 " + lesson.title + " · C 程式英文聽力";
+    var heading = lessonHeading(lesson);
+    nowTitle.textContent = heading;
+    document.title = heading + " · C 程式英文聽力";
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === LESSONS.length - 1;
     var buttons = lessonList.querySelectorAll(".lesson");
     for (var i = 0; i < buttons.length; i++) {
       if (i === current) buttons[i].setAttribute("aria-current", "true");
       else buttons[i].removeAttribute("aria-current");
+    }
+    var box = lessonList.closest(".lessons");
+    var el = buttons[current];
+    if (!box || !el || box.scrollHeight <= box.clientHeight + 1) return;
+    var top = el.offsetTop;
+    var bottom = top + el.offsetHeight;
+    if (top < box.scrollTop + 4 || bottom > box.scrollTop + box.clientHeight - 4) {
+      box.scrollTop = Math.max(0, top - 12);
     }
   }
 

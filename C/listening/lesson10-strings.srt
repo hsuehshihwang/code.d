@@ -1,0 +1,48 @@
+1
+00:00:00,100 --> 00:00:02,263
+C lesson ten.
+
+2
+00:00:02,263 --> 00:00:04,069
+Strings.
+
+3
+00:00:04,069 --> 00:00:06,188
+A string is many chars.
+
+4
+00:00:06,188 --> 00:00:08,861
+char s equals quote hi quote.
+
+5
+00:00:08,861 --> 00:00:12,111
+C adds one more char at the end.
+
+6
+00:00:12,111 --> 00:00:13,539
+The null char.
+
+7
+00:00:13,539 --> 00:00:15,069
+Backslash zero.
+
+8
+00:00:15,069 --> 00:00:17,833
+It means the string ends here.
+
+9
+00:00:17,833 --> 00:00:20,750
+So hi uses three bytes.
+
+10
+00:00:20,750 --> 00:00:23,680
+Question: what ends a string?
+
+11
+00:00:23,680 --> 00:00:25,966
+Answer: the null char.
+
+12
+00:00:25,966 --> 00:00:26,902
+Good job!
+
