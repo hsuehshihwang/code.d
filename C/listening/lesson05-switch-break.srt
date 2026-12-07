@@ -1,0 +1,44 @@
+1
+00:00:00,100 --> 00:00:02,416
+C lesson five.
+
+2
+00:00:02,416 --> 00:00:04,583
+Switch and break.
+
+3
+00:00:04,583 --> 00:00:07,375
+A switch picks one case.
+
+4
+00:00:07,375 --> 00:00:11,458
+switch, x. case one: printf hello.
+
+5
+00:00:11,458 --> 00:00:13,361
+Then break.
+
+6
+00:00:13,361 --> 00:00:15,833
+Break means stop here.
+
+7
+00:00:15,833 --> 00:00:20,041
+Without break, the code keeps going to the next case.
+
+8
+00:00:20,041 --> 00:00:22,500
+That is called fall through.
+
+9
+00:00:22,500 --> 00:00:26,027
+Question: what does break do in a switch?
+
+10
+00:00:26,027 --> 00:00:28,972
+Answer: it stops the switch.
+
+11
+00:00:28,972 --> 00:00:30,833
+Good job!
+

@@ -1,0 +1,44 @@
+1
+00:00:00,100 --> 00:00:02,319
+C lesson three.
+
+2
+00:00:02,319 --> 00:00:04,458
+Short and slow.
+
+3
+00:00:04,458 --> 00:00:07,347
+A do-while loop runs first.
+
+4
+00:00:07,347 --> 00:00:09,416
+Then it checks.
+
+5
+00:00:09,416 --> 00:00:13,416
+Do, open brace, code, close brace.
+
+6
+00:00:13,416 --> 00:00:17,111
+Then while i less than three, semicolon.
+
+7
+00:00:17,111 --> 00:00:20,111
+The code runs at least one time.
+
+8
+00:00:20,111 --> 00:00:22,972
+Even if the condition is false.
+
+9
+00:00:22,972 --> 00:00:26,625
+Question: does do-while run at least once?
+
+10
+00:00:26,625 --> 00:00:28,888
+Answer: yes.
+
+11
+00:00:28,888 --> 00:00:30,750
+Good job!
+

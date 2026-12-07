@@ -1,0 +1,40 @@
+1
+00:00:00,100 --> 00:00:02,277
+C lesson eight.
+
+2
+00:00:02,277 --> 00:00:04,833
+Scanf and the and sign.
+
+3
+00:00:04,833 --> 00:00:07,430
+Scanf reads input.
+
+4
+00:00:07,430 --> 00:00:12,791
+scanf, quote, percent d, quote, comma, and x.
+
+5
+00:00:12,791 --> 00:00:15,632
+The and sign gives the address of x.
+
+6
+00:00:15,632 --> 00:00:17,527
+Scanf needs the address.
+
+7
+00:00:17,527 --> 00:00:20,358
+Then it can write the number into x.
+
+8
+00:00:20,358 --> 00:00:22,875
+Question: why do we write and x?
+
+9
+00:00:22,875 --> 00:00:26,180
+Answer: scanf needs the address.
+
+10
+00:00:26,180 --> 00:00:28,041
+Good job!
+
